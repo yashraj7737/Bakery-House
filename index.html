@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gagan Bakery House</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top-strip">
+    Freshly baked every day · Made with love
+</div>
+
+<header class="site-header">
+
+    <a class="brand" href="#" data-page="shop">
+        <span class="brand-mark">GB</span>
+        <span>
+            <strong>Gagan Bakery House</strong>
+            <small>Freshness in every bite</small>
+        </span>
+    </a>
+
+    <nav class="main-nav">
+        <button class="nav-link active" data-page="shop">Home</button>
+        <button class="nav-link" data-page="shop" data-scroll="menu">Menu</button>
+        <button class="nav-link" data-page="orders">My Orders</button>
+        <button class="nav-link" data-page="admin">Admin</button>
+    </nav>
+
+    <button class="cart-button" id="openCart">
+        Cart <span id="cartCount">0</span>
+    </button>
+
+</header>
+
+<main>
+
+<section id="shopPage" class="page active">
+
+    <section class="hero">
+
+        <div class="hero-copy">
+
+            <span class="eyebrow">
+                BAKED FRESH · SERVED WITH LOVE
+            </span>
+
+            <h1>
+                A little sweetness
+                <em>goes a long way.</em>
+            </h1>
+
+            <p>
+                Discover delicious cakes, pastries, breads
+                and treats made fresh for your happiest moments.
+            </p>
+
+            <button class="primary-btn" data-scroll="menu">
+                Explore our menu →
+            </button>
+
+            <div class="hero-note">
+                ✦ Fresh ingredients · Beautifully baked
+            </div>
+
+        </div>
+
+        <div class="hero-art">
+            <div class="hero-orbit"></div>
+
+            <img
+                src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85"
+                alt="Bakery Cake"
+            >
+
+            <div class="floating-tag">
+                <b>Made fresh</b>
+                <small>Every single day</small>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="section menu-section" id="menu">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="eyebrow">SOMETHING FOR EVERY CRAVING</span>
+                <h2>Our delicious menu</h2>
+            </div>
+
+            <label class="search-box">
+                <span>⌕</span>
+                <input
+                    id="searchInput"
+                    type="search"
+                    placeholder="Search bakery items..."
+                >
+            </label>
+
+        </div>
+
+        <div class="category-row" id="categoryFilters"></div>
+
+        <div class="product-grid" id="productGrid"></div>
+
+    </section>
+
+    <section class="promo-band">
+
+        <div>
+            <span class="eyebrow">MAKE IT A CELEBRATION</span>
+
+            <h2>
+                Every occasion deserves
+                a beautiful cake.
+            </h2>
+
+            <p>
+                Choose your favourite and add a little joy to the day.
+            </p>
+        </div>
+
+        <div class="promo-icon">🎂</div>
+
+    </section>
+
+</section>
+
+
+<section id="ordersPage" class="page section">
+
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">YOUR BAKERY ACTIVITY</span>
+            <h2>My orders</h2>
+            <p class="muted">
+                Track the orders placed from this browser.
+            </p>
+        </div>
+    </div>
+
+    <div id="customerOrders" class="orders-list"></div>
+
+</section>
+
+
+<section id="adminPage" class="page admin-page section">
+
+    <div class="admin-heading">
+
+        <div>
+            <span class="eyebrow">BAKERY CONTROL CENTRE</span>
+            <h2>Admin dashboard</h2>
+            <p class="muted">
+                Manage orders, products and stock.
+            </p>
+        </div>
+
+        <span class="live-pill">
+            <i></i> LIVE IN THIS BROWSER
+        </span>
+
+    </div>
+
+    <div class="stats-grid" id="statsGrid"></div>
+
+    <div class="admin-tabs">
+
+        <button class="admin-tab active" data-admin-tab="orders">
+            Orders
+        </button>
+
+        <button class="admin-tab" data-admin-tab="products">
+            Products & Stock
+        </button>
+
+    </div>
+
+    <div id="adminOrders" class="admin-content"></div>
+
+    <div id="adminProducts" class="admin-content hidden"></div>
+
+</section>
+
+</main>
+
+
+<footer>
+
+    <div class="footer-brand">
+        Gagan Bakery House
+    </div>
+
+    <p>
+        Freshness in every bite. Thank you for supporting our bakery.
+    </p>
+
+    <small>
+        © <span id="year"></span> Gagan Bakery House
+    </small>
+    <!-- Customer Care Section -->
+<section class="customer-care" id="customer-care">
+    <h2>Need Help? Contact Customer Care</h2>
+    <p>We are always happy to help you!</p>
+
+    <div class="care-details">
+        <div class="care-card">
+            <span>📧</span>
+            <h3>Email Support</h3>
+            <a href="mailto:yashraj7737@gmail.com">
+                yashraj7737@gmail.com
+            </a>
+        </div>
+
+        <div class="care-card">
+            <span>📞</span>
+            <h3>Call Support</h3>
+            <a href="tel:6655665566">
+                6655665566
+            </a>
+        </div>
+    </div>
+</section>
+
+</footer>
+
+
+<!-- CART DRAWER -->
+
+<div class="overlay" id="cartOverlay"></div>
+
+<aside class="cart-drawer" id="cartDrawer">
+
+    <div class="drawer-heading">
+
+        <div>
+            <span class="eyebrow">YOUR SELECTION</span>
+            <h2>Your cart</h2>
+        </div>
+
+        <button class="icon-btn" id="closeCart">×</button>
+
+    </div>
+
+    <div id="cartItems" class="cart-items"></div>
+
+    <div class="cart-bottom">
+
+        <div class="total-line">
+            <span>Subtotal</span>
+            <strong id="cartTotal">₹0</strong>
+        </div>
+
+        <p class="tiny muted">
+            Delivery charges, if any, are confirmed at checkout.
+        </p>
+
+        <button class="primary-btn full" id="checkoutBtn">
+            Proceed to checkout →
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- CHECKOUT MODAL -->
+
+<div class="modal-backdrop" id="checkoutModal">
+
+    <form class="modal" id="checkoutForm">
+
+        <div class="drawer-heading">
+
+            <div>
+                <span class="eyebrow">ALMOST THERE</span>
+                <h2>Checkout</h2>
+            </div>
+
+            <button type="button" class="icon-btn" data-close-modal>
+                ×
+            </button>
+
+        </div>
+
+        <div class="form-grid">
+
+            <label>
+                Full name
+                <input name="name" required placeholder="Your name">
+            </label>
+
+            <label>
+                Mobile number
+                <input
+                    name="phone"
+                    required
+                    inputmode="numeric"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    placeholder="10-digit mobile number"
+                >
+            </label>
+
+            <label class="wide">
+                Delivery address
+                <textarea
+                    name="address"
+                    required
+                    rows="3"
+                    placeholder="House number, street, area..."
+                ></textarea>
+            </label>
+
+            <label>
+                Payment method
+                <select name="payment">
+                    <option value="Cash on Delivery">
+                        Cash on Delivery
+                    </option>
+                    <option value="Online (demo)">
+                        Online payment (demo only)
+                    </option>
+                </select>
+            </label>
+
+            <label>
+                Order note
+                <input name="note" placeholder="Cake message, instructions...">
+            </label>
+
+        </div>
+
+        <div class="checkout-total">
+            <span>Order total</span>
+            <strong id="checkoutTotal">₹0</strong>
+        </div>
+
+        <button class="primary-btn full" type="submit">
+            Place order
+        </button>
+
+        <p class="tiny muted">
+            Online payment is a demo selection; no money is charged.
+        </p>
+
+    </form>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+
+
+
+
+</body>
+</html>
